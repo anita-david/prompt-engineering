@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Navigation Bar & Services</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font and custom colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'primary-blue': '#3B82F6',
+                        'primary-dark': '#1F2937',
+                        'footer-bg': '#111827', /* Dark Gray/Black for Footer */
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom class for the mobile menu slide effect */
+        .mobile-menu-container {
+            transition: max-height 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+        }
+        /* Class applied by JS to expand the menu */
+        .mobile-menu-container.open {
+            max-height: 500px; /* A value large enough to fit all content */
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg shadow-gray-100/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+
+                <!-- Brand Name (Left) -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="text-xl font-extrabold tracking-tight text-primary-dark hover:text-primary-blue transition duration-150">
+                        Brand<span class="text-primary-blue">Name</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Links and CTA (Center/Right) -->
+                <div class="hidden md:flex md:space-x-8 items-center">
+                    
+                    <!-- Navigation Links -->
+                    <a href="#" class="text-gray-700 hover:text-primary-blue px-3 py-2 text-sm font-medium transition duration-150 rounded-md">Home</a>
+                    <a href="#" class="text-gray-700 hover:text-primary-blue px-3 py-2 text-sm font-medium transition duration-150 rounded-md">Services</a>
+                    <a href="#" class="text-gray-700 hover:text-primary-blue px-3 py-2 text-sm font-medium transition duration-150 rounded-md">About</a>
+                    <a href="#" class="text-gray-700 hover:text-primary-blue px-3 py-2 text-sm font-medium transition duration-150 rounded-md">Contact</a>
+                    
+                    <!-- CTA Button (Desktop Only) -->
+                    <a href="#" class="ml-4 inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-md text-white bg-primary-blue hover:bg-blue-600 transition duration-150 ease-in-out transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-blue">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button (Hamburger) -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-500 hover:text-primary-blue hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-blue transition duration-150" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">Open main menu</span>
+                        <!-- Icon from Heroicons: Menu -->
+                        <svg class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <!-- Icon from Heroicons: Close (hidden by default) -->
+                        <svg class="hidden h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu, slides down vertically -->
+        <div id="mobile-menu" class="mobile-menu-container md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-2 sm:px-3 flex flex-col">
+                <a href="#" class="text-gray-700 hover:bg-gray-50 hover:text-primary-blue block px-3 py-2 text-base font-medium rounded-md transition duration-150">Home</a>
+                <a href="#" class="text-gray-700 hover:bg-gray-50 hover:text-primary-blue block px-3 py-2 text-base font-medium rounded-md transition duration-150">Services</a>
+                <a href="#" class="text-gray-700 hover:bg-gray-50 hover:text-primary-blue block px-3 py-2 text-base font-medium rounded-md transition duration-150">About</a>
+                <a href="#" class="text-gray-700 hover:bg-gray-50 hover:text-primary-blue block px-3 py-2 text-base font-medium rounded-md transition duration-150">Contact</a>
+                <!-- CTA on Mobile - displayed as a full-width link -->
+                <a href="#" class="text-center w-full mt-4 inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-full shadow-md text-white bg-primary-blue hover:bg-blue-600 transition duration-150 ease-in-out focus:outline-none">
+                    Get Started (Mobile)
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Services Section -->
+    <section class="py-16 sm:py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-xl mx-auto text-center mb-12 lg:mb-16">
+                <h2 class="text-base font-semibold tracking-wide text-primary-blue uppercase">Our Expertise</h2>
+                <p class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-dark">
+                    Comprehensive Services for Growth
+                </p>
+                <p class="mt-4 text-lg text-gray-500">
+                    We offer a range of professional solutions designed to meet your challenges and accelerate your business objectives.
+                </p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+                <!-- Service Card 1: Strategic Consulting -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-primary-blue mb-4 transition duration-300 group-hover:bg-primary-blue group-hover:text-white">
+                        <!-- Heroicon: Chart Bar -->
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 0010 17.945V3.055z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22.454 6.417C20.597 4.56 18.001 3 15 3c-3.153 0-5.945 1.488-7.859 3.824M4.546 17.583C6.403 19.44 8.999 21 12 21c3.153 0 5.945-1.488 7.859-3.824" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 21c3.153 0 5.945-1.488 7.859-3.824" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-dark mb-3">Strategic Consulting</h3>
+                    <p class="text-gray-500">
+                        We help define clear roadmaps and actionable strategies to ensure your project aligns perfectly with your business objectives and market trends.
+                    </p>
+                </div>
+
+                <!-- Service Card 2: Full-Stack Development -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-primary-blue mb-4 transition duration-300 group-hover:bg-primary-blue group-hover:text-white">
+                        <!-- Heroicon: Code -->
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-dark mb-3">Full-Stack Development</h3>
+                    <p class="text-gray-500">
+                        Building robust, scalable, and modern web applications using the latest technologies and best practices from front-end user experience to back-end logic.
+                    </p>
+                </div>
+
+                <!-- Service Card 3: Managed IT Support -->
+                <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-2xl transition duration-300 transform hover:-translate-y-1 group">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-blue-100 text-primary-blue mb-4 transition duration-300 group-hover:bg-primary-blue group-hover:text-white">
+                        <!-- Heroicon: Shield Check -->
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.145a9 9 0 11-12.215-1.157l-1.353 1.353m12.215 1.157l-1.353-1.353M10 21h4v-2h-4v2z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-dark mb-3">Managed IT Support</h3>
+                    <p class="text-gray-500">
+                        Reliable, 24/7 technical assistance and infrastructure maintenance to keep your critical systems running smoothly, efficiently, and securely.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-16 sm:py-20 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="max-w-xl mx-auto text-center mb-12 lg:mb-16">
+                <h2 class="text-base font-semibold tracking-wide text-primary-blue uppercase">Get in touch</h2>
+                <p class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-primary-dark">
+                    We'd Love to Hear From You
+                </p>
+                <p class="mt-4 text-lg text-gray-500">
+                    Send us a message, and our team will get back to you as quickly as possible to discuss your needs.
+                </p>
+            </div>
+
+            <!-- Contact Form Container -->
+            <div class="max-w-lg mx-auto">
+                <form action="#" method="POST" class="space-y-6">
+                    
+                    <!-- Name Field -->
+                    <div>
+                        <label for="full-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                        <input type="text" name="full-name" id="full-name" autocomplete="name" required
+                               class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-primary-blue focus:border-primary-blue sm:text-sm transition duration-150"
+                               placeholder="Jane Doe">
+                    </div>
+
+                    <!-- Email Field -->
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" name="email" id="email" autocomplete="email" required
+                               class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-primary-blue focus:border-primary-blue sm:text-sm transition duration-150"
+                               placeholder="you@example.com">
+                    </div>
+
+                    <!-- Message Field -->
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                        <textarea id="message" name="message" rows="4" required
+                                  class="block w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:ring-primary-blue focus:border-primary-blue sm:text-sm transition duration-150"
+                                  placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <!-- Desktop: Inline/Max-Content width, Mobile: Full width -->
+                        <button type="submit" 
+                                class="w-full md:w-auto inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-md text-white bg-primary-blue hover:bg-blue-600 transition duration-150 ease-in-out transform hover:scale-[1.01] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-blue">
+                            Send Message
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="bg-footer-bg text-white mt-12 py-12 sm:py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 xl:gap-20 border-b border-gray-700 pb-10 mb-10">
+                
+                <!-- Branding and Description (Column 1) -->
+                <div class="md:col-span-1">
+                    <a href="#" class="text-2xl font-extrabold tracking-tight text-white hover:text-primary-blue transition duration-150">
+                        Brand<span class="text-primary-blue">Name</span>
+                    </a>
+                    <p class="mt-4 text-gray-400 text-sm max-w-xs">
+                        Delivering innovative digital solutions and strategic consulting to drive business success.
+                    </p>
+                </div>
+
+                <!-- Navigation Links (Column 2 & 3) -->
+                <div class="grid grid-cols-2 md:grid-cols-2 gap-8 md:col-span-2">
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-200 mb-4">Company</h3>
+                        <ul role="list" class="space-y-3">
+                            <li><a href="#" class="text-base text-gray-400 hover:text-primary-blue transition duration-150">Home</a></li>
+                            <li><a href="#" class="text-base text-gray-400 hover:text-primary-blue transition duration-150">About Us</a></li>
+                            <li><a href="#" class="text-base text-gray-400 hover:text-primary-blue transition duration-150">Careers</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-200 mb-4">Support</h3>
+                        <ul role="list" class="space-y-3">
+                            <li><a href="#" class="text-base text-gray-400 hover:text-primary-blue transition duration-150">Services</a></li>
+                            <li><a href="#" class="text-base text-gray-400 hover:text-primary-blue transition duration-150">Contact</a></li>
+                            <li><a href="#" class="text-base text-gray-400 hover:text-primary-blue transition duration-150">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Social Icons (Column 4) -->
+                <div class="md:col-span-1">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-200 mb-4">Connect</h3>
+                    <div class="flex space-x-6">
+                        <!-- Heroicon: Facebook -->
+                        <a href="#" class="text-gray-400 hover:text-primary-blue transition duration-150">
+                            <span class="sr-only">Facebook</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.382 21.173 22 16.991 22 12z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <!-- Heroicon: Twitter -->
+                        <a href="#" class="text-gray-400 hover:text-primary-blue transition duration-150">
+                            <span class="sr-only">Twitter</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.007-.531A8.36 8.36 0 0022 5.92a8.197 8.197 0 01-2.357.646 4.113 4.113 0 001.815-2.257 8.17 8.17 0 01-2.607.996A4.096 4.096 0 009.696 9.894 11.615 11.615 0 013.2 6.549a4.11 4.11 0 001.272 5.466A4.075 4.075 0 014 11.034v.051a4.11 4.11 0 003.313 4.025 4.131 4.131 0 01-1.854.07 4.131 4.131 0 003.856 2.855 8.243 8.243 0 01-5.148 1.77A8.3 8.3 0 012 18.27a11.638 11.638 0 006.29 1.981z" />
+                            </svg>
+                        </a>
+                        <!-- Heroicon: LinkedIn -->
+                        <a href="#" class="text-gray-400 hover:text-primary-blue transition duration-150">
+                            <span class="sr-only">LinkedIn</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.7c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.783 1.75-1.75 1.75zm13.5 12.7h-3v-5.6c0-1.3-.478-1.529-1.024-1.638-.546-.108-1.32-.07-1.472 0-.153.07-.478.431-.478 1.438v5.8c0 .276-.224.5-.5.5s-.5-.224-.5-.5v-11c0-.276.224-.5.5-.5s.5.224.5.5v.715c.343-.454 1.15-.715 2.15-.715 2.4 0 4.1 1.543 4.1 4.885v6.115c0 .276-.224.5-.5.5z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Text (Bottom) -->
+            <div class="pt-8 flex justify-center">
+                <p class="text-sm text-gray-400">
+                    &copy; 2024 BrandName, Inc. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Vanilla JavaScript for Mobile Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            button.addEventListener('click', () => {
+                // Toggle the 'open' class for the slide down effect
+                menu.classList.toggle('open');
+                
+                // Also toggle the hidden/block classes on the icons for the hamburger/close icon change
+                const [menuIcon, closeIcon] = button.querySelectorAll('svg');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+
+            // Accessibility: Close menu if a link is clicked
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (menu.classList.contains('open')) {
+                        menu.classList.remove('open');
+                        const [menuIcon, closeIcon] = button.querySelectorAll('svg');
+                        menuIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
